@@ -74,6 +74,28 @@ bash "$S" escribir "<proyecto>" "<scratchpad>/prompt.txt" "<scratchpad>/codex.md
    Rechazar está bien si se explica (p. ej. un problema que ya existía y no tiene
    impacto).
 
+## Proyectos con datos privados (pacientes, personas)
+
+Codex es un servicio externo: lo que lee sale del equipo. En estos proyectos:
+
+1. Haz commit del estado actual y dale a Codex un **clon limpio**:
+   `git clone <proyecto> <scratchpad>/<nombre>-codex`. Solo contiene archivos
+   versionados; comprueba que el `.gitignore` excluya los datos privados y que el
+   clon no los tenga antes de lanzar a Codex.
+2. Si la tarea parte de documentos reales (informes, PDF), **léelos tú** y dale a
+   Codex un resumen anonimizado: estructura, frases útiles y errores que evitar,
+   sin nombres, RUT, folios ni historias.
+3. Codex no puede escribir en `.git` desde su sandbox (no hace commit). Al terminar:
+   `git diff --binary > cambios.patch` en el clon, revisa el diff y aplícalo en el
+   proyecto real con `git apply --check` y `git apply` (desde Git Bash; PowerShell 5
+   cambia la codificación del parche).
+4. Corre las pruebas completas en el proyecto real: en el clon fallan las que
+   necesitan los datos privados.
+
+Si git rechaza un repositorio por «dubious ownership» (lo creó el usuario del
+sandbox de Codex), usa `git -c safe.directory=<ruta> ...` en cada comando en vez
+de cambiar la configuración global.
+
 ## Requisitos por proyecto
 
 - Trabaja en un clon de git: Codex revisa mejor un diff que una carpeta suelta.
@@ -93,3 +115,13 @@ bash "$S" escribir "<proyecto>" "<scratchpad>/prompt.txt" "<scratchpad>/codex.md
 - Corrigió a Claude: `codex mcp-server` ya no existe.
 - Valoración: útil como complemento (7/10). Mejor como revisor y para tareas
   acotadas con pruebas.
+
+## Segunda experiencia (Asistente de informes 3.21, 2026-11-19)
+
+- Clon limpio y resumen anonimizado: Codex nunca vio datos de pacientes.
+- Diff pequeño y acotado a la lista de archivos; pruebas positivas y negativas;
+  decisiones prudentes (no inventó hallazgos de examen mental).
+- Hubo que rechazar 1 cambio: reemplazaba «la paciente» en todo el texto,
+  incluido el escrito por el médico. Patrón a vigilar: Codex aplica una regla
+  pensada para texto generado a funciones que también procesan texto del usuario.
+  Pregunta siempre «¿dónde más se usa esta función?».
