@@ -70,7 +70,10 @@ bash "$S" escribir "<proyecto>" "<scratchpad>/prompt.txt" "<scratchpad>/codex.md
 4. Si el script avisa de carpetas nuevas: el sandbox puede crear carpetas basura
    con nombres ilegibles (en SpanishWriter fueron `Microsoft\Spelling\neutral`
    vacías). Comprueba que no tengan archivos antes de borrarlas.
-5. Informa al usuario con una tabla: hallazgo / acepto o rechazo / motivo.
+5. Si las pruebas fallan solo en tu máquina con «Acceso denegado» en `Temp\pytest-of-<usuario>`:
+   esa carpeta la creó el usuario del sandbox de Codex. Usa una carpeta temporal del
+   proyecto (`pytest.ini`: `addopts = --basetemp=.pytest_tmp`, ignorada por git).
+6. Informa al usuario con una tabla: hallazgo / acepto o rechazo / motivo.
    Rechazar está bien si se explica (p. ej. un problema que ya existía y no tiene
    impacto).
 
@@ -125,3 +128,15 @@ de cambiar la configuración global.
   incluido el escrito por el médico. Patrón a vigilar: Codex aplica una regla
   pensada para texto generado a funciones que también procesan texto del usuario.
   Pregunta siempre «¿dónde más se usa esta función?».
+
+## Tercera experiencia: Claude como orquestador (inversion-aprendizaje, 2026-11-19)
+
+- Patrón que funcionó: Claude escribe el contrato (`AGENTS.md` con firmas exactas y
+  reglas no negociables) y la política (config); Codex implementa en paralelo
+  3 encargos con listas de archivos disjuntas; luego correcciones B2/C2 y el panel.
+- La revisión encontró 2 fallos que las pruebas de Codex no detectaban: un conflicto
+  entre el límite de riesgo y las estrategias (el ciclo nunca operaba) y rebalanceos
+  perdidos en feriados. Lección: prueba de punta a punta con datos reales tras
+  integrar, no solo las pruebas unitarias de cada encargo.
+- Streamlit escucha en todas las interfaces por defecto: fija `server.address =
+  "localhost"` en `.streamlit/config.toml` (sin BOM; PowerShell 5 lo agrega).
