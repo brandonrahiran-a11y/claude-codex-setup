@@ -1,0 +1,62 @@
+﻿# Instala los skills de Claude Code y las instrucciones globales de Codex de
+# este repositorio en el usuario actual de Windows.
+#
+#   powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+#
+# - Cada carpeta de skills\ se enlaza (junction) en %USERPROFILE%\.claude\skills,
+#   así un `git pull` actualiza el skill sin reinstalar.
+# - codex\AGENTS.md se copia en %USERPROFILE%\.codex\AGENTS.md (vuelve a ejecutar
+#   este script después de cada `git pull` para actualizarlo).
+# - Si ya existe una carpeta o archivo distinto, se respalda (los skills en
+#   %USERPROFILE%\.claude\skills-respaldos, fuera de la carpeta que Claude carga).
+$ErrorActionPreference = 'Stop'
+$repo = $PSScriptRoot
+$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$skillsHome = Join-Path $env:USERPROFILE '.claude\skills'
+$codexHome = Join-Path $env:USERPROFILE '.codex'
+New-Item -ItemType Directory -Force $skillsHome, $codexHome | Out-Null
+
+foreach ($skill in Get-ChildItem (Join-Path $repo 'skills') -Directory) {
+    $target = Join-Path $skillsHome $skill.Name
+    if (Test-Path -LiteralPath $target) {
+        $item = Get-Item -LiteralPath $target -Force
+        if ($item.LinkType -eq 'Junction' -or $item.LinkType -eq 'SymbolicLink') {
+            # rmdir elimina solo el enlace, nunca el contenido del repositorio.
+            cmd /c rmdir "$target" | Out-Null
+        } else {
+            $backupDir = Join-Path $env:USERPROFILE '.claude\skills-respaldos'
+            New-Item -ItemType Directory -Force $backupDir | Out-Null
+            $backup = Join-Path $backupDir "$($skill.Name).respaldo-$stamp"
+            Move-Item -LiteralPath $target -Destination $backup
+            Write-Output "Respaldo de la versión anterior: $backup"
+        }
+    }
+    New-Item -ItemType Junction -Path $target -Target $skill.FullName | Out-Null
+    Write-Output "Skill instalado: $($skill.Name) -> $($skill.FullName)"
+}
+
+$agentsSource = Join-Path $repo 'codex\AGENTS.md'
+$agentsTarget = Join-Path $codexHome 'AGENTS.md'
+if (Test-Path -LiteralPath $agentsTarget) {
+    if ((Get-FileHash $agentsTarget).Hash -ne (Get-FileHash $agentsSource).Hash) {
+        Copy-Item -LiteralPath $agentsTarget -Destination "$agentsTarget.respaldo-$stamp"
+        Write-Output "Respaldo de AGENTS.md de Codex: $agentsTarget.respaldo-$stamp"
+    }
+}
+Copy-Item -LiteralPath $agentsSource -Destination $agentsTarget -Force
+Write-Output "Instrucciones globales de Codex: $agentsTarget"
+
+# Requisitos: solo avisa, no instala nada.
+$missing = @()
+foreach ($tool in 'git', 'claude', 'codex') {
+    if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) { $missing += $tool }
+}
+$bash = @("$env:ProgramFiles\Git\bin\bash.exe", "${env:ProgramFiles(x86)}\Git\bin\bash.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $bash -and -not (Get-Command bash -ErrorAction SilentlyContinue)) { $missing += 'Git Bash' }
+if ($missing.Count -gt 0) {
+    Write-Warning ("Falta en este equipo: " + ($missing -join ', ') + ". Revisa la sección Requisitos del README.")
+} else {
+    Write-Output "Requisitos encontrados: git, claude, codex y Git Bash."
+    Write-Output "Si Codex no tiene sesión iniciada, ejecuta: codex login"
+}
+Write-Output "Listo. Abre una sesión nueva de Claude Code para que cargue el skill."

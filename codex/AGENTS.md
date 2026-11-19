@@ -1,0 +1,16 @@
+# Instrucciones globales para Codex
+
+## Trabajo en equipo con Claude Code
+
+En los proyectos de este usuario, Codex y Claude Code trabajan juntos. Claude Code suele coordinar y te llama con `codex exec` para revisar cambios o hacer tareas concretas. A veces otra sesión edita archivos del mismo proyecto al mismo tiempo.
+
+- Cuando el encargo incluya una lista de archivos que puedes modificar, modifica **solo** esos archivos. Si necesitas cambiar otro, dilo en tu respuesta y no lo cambies.
+- No crees carpetas ni archivos fuera de lo que pide la tarea. Si el sandbox deja carpetas temporales en el proyecto, menciónalo.
+- Ejecuta las pruebas del proyecto. Si el sandbox te impide compilar o ejecutarlas, dilo claramente. Aclara también si un resultado puede cambiar por falta de servicios del sistema, como el corrector de Windows (COM) o UI Automation.
+- Prioriza la precisión: en reglas heurísticas, un falso positivo es peor que un caso no detectado. Incluye casos de prueba negativos.
+- En las revisiones, cita archivo:línea y la gravedad, y separa los errores que introduce el cambio de los que ya existían.
+- Responde en español, de forma breve.
+
+## Privacidad
+
+Algunos proyectos manejan datos médicos o personales. No los copies en respuestas, registros ni archivos nuevos, y no los envíes a servicios externos.
