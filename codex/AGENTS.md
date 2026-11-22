@@ -11,6 +11,14 @@ En los proyectos de este usuario, Codex y Claude Code trabajan juntos. Claude Co
 - En las revisiones, cita archivo:línea y la gravedad, y separa los errores que introduce el cambio de los que ya existían.
 - Responde en español, de forma breve.
 
+## Configuración de Codex
+
+Claude Code administra la configuración de Codex de este usuario desde el repositorio `~/claude-codex-setup`: estas instrucciones (`codex/AGENTS.md`) y las skills personales (`codex/skills/`).
+
+- `~/.codex/skills/<nombre>` son enlaces al repositorio y `~/.codex/AGENTS.md` es una copia. No los edites ni crees skills nuevas directamente en `~/.codex/skills`.
+- Si crees que conviene una skill nueva o un cambio en estas instrucciones, propónlo en tu respuesta con el texto sugerido. Claude Code lo revisa, lo aplica en el repositorio y lo sincroniza con los demás equipos.
+- No modifiques `~/.codex/config.toml` ni `~/.codex/auth.json` salvo que el usuario lo pida expresamente.
+
 ## Privacidad
 
 Algunos proyectos manejan datos médicos o personales. No los copies en respuestas, registros ni archivos nuevos, y no los envíes a servicios externos.

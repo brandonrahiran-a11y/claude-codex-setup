@@ -5,7 +5,10 @@ Skills personales de Claude Code e instrucciones globales de Codex CLI, comparti
 | Contenido | Destino al instalar |
 |---|---|
 | `skills/codex-colaboracion/` | `%USERPROFILE%\.claude\skills\codex-colaboracion` (enlace) |
+| `codex/skills/grill-me/` | `%USERPROFILE%\.codex\skills\grill-me` (enlace) |
 | `codex/AGENTS.md` | `%USERPROFILE%\.codex\AGENTS.md` (copia) |
+
+No se sincronizan `~/.codex/config.toml` (tiene rutas y versiones propias de cada equipo) ni `~/.codex/auth.json` (credenciales): en cada PC inicia sesión con `codex login`.
 
 El skill `codex-colaboracion` le indica a Claude Code cómo trabajar en equipo con Codex en cualquier proyecto: revisiones (`diff`, `base`, `revisar`), tareas delegadas en paralelo (`escribir`), qué no delegar y cómo revisar el resultado. Usa el script `scripts/codex-run.sh`.
 
@@ -42,8 +45,8 @@ El skill se actualiza con `git pull` porque está enlazado al repositorio. El in
 
 ## Modificar el skill
 
-Edita los archivos dentro de este repositorio, nunca en `.claude\skills`, porque esa carpeta es solo un enlace. Después haz commit y push. Claude Code puede hacerlo si se lo pides: «actualiza el skill codex-colaboracion y súbelo».
+Edita los archivos dentro de este repositorio, nunca en `.claude\skills` ni en `.codex\skills`, porque esas carpetas son solo enlaces. Para una skill nueva de Codex, créala en `codex/skills/<nombre>/` y vuelve a ejecutar el instalador. Después haz commit y push. Claude Code puede hacerlo si se lo pides: «actualiza el skill codex-colaboracion y súbelo».
 
 ## Si algo ya existía
 
-El instalador no borra nada. Si encuentra una carpeta o archivo distinto, lo respalda antes de instalar: los skills van a `%USERPROFILE%\.claude\skills-respaldos\` y el `AGENTS.md` de Codex se guarda junto al original con el sufijo `.respaldo-<fecha>`.
+El instalador no borra nada. Si encuentra una carpeta o archivo distinto, lo respalda antes de instalar: los skills van a `%USERPROFILE%\.claude\skills-respaldos\` o `%USERPROFILE%\.codex\skills-respaldos\`, y el `AGENTS.md` de Codex se guarda junto al original con el sufijo `.respaldo-<fecha>`.

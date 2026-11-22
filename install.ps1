@@ -5,10 +5,13 @@
 #
 # - Cada carpeta de skills\ se enlaza (junction) en %USERPROFILE%\.claude\skills,
 #   así un `git pull` actualiza el skill sin reinstalar.
+# - Cada carpeta de codex\skills\ se enlaza igual en %USERPROFILE%\.codex\skills.
 # - codex\AGENTS.md se copia en %USERPROFILE%\.codex\AGENTS.md (vuelve a ejecutar
 #   este script después de cada `git pull` para actualizarlo).
 # - Si ya existe una carpeta o archivo distinto, se respalda (los skills en
-#   %USERPROFILE%\.claude\skills-respaldos, fuera de la carpeta que Claude carga).
+#   %USERPROFILE%\.claude\skills-respaldos y %USERPROFILE%\.codex\skills-respaldos,
+#   fuera de las carpetas que cargan Claude y Codex).
+# - No toca config.toml ni auth.json de Codex: son propios de cada equipo.
 $ErrorActionPreference = 'Stop'
 $repo = $PSScriptRoot
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
@@ -16,24 +19,32 @@ $skillsHome = Join-Path $env:USERPROFILE '.claude\skills'
 $codexHome = Join-Path $env:USERPROFILE '.codex'
 New-Item -ItemType Directory -Force $skillsHome, $codexHome | Out-Null
 
-foreach ($skill in Get-ChildItem (Join-Path $repo 'skills') -Directory) {
-    $target = Join-Path $skillsHome $skill.Name
-    if (Test-Path -LiteralPath $target) {
-        $item = Get-Item -LiteralPath $target -Force
-        if ($item.LinkType -eq 'Junction' -or $item.LinkType -eq 'SymbolicLink') {
-            # rmdir elimina solo el enlace, nunca el contenido del repositorio.
-            cmd /c rmdir "$target" | Out-Null
-        } else {
-            $backupDir = Join-Path $env:USERPROFILE '.claude\skills-respaldos'
-            New-Item -ItemType Directory -Force $backupDir | Out-Null
-            $backup = Join-Path $backupDir "$($skill.Name).respaldo-$stamp"
-            Move-Item -LiteralPath $target -Destination $backup
-            Write-Output "Respaldo de la versión anterior: $backup"
+function Install-SkillLinks($source, $destination, $backupDir, $label) {
+    if (-not (Test-Path -LiteralPath $source)) { return }
+    New-Item -ItemType Directory -Force $destination | Out-Null
+    foreach ($skill in Get-ChildItem $source -Directory) {
+        $target = Join-Path $destination $skill.Name
+        if (Test-Path -LiteralPath $target) {
+            $item = Get-Item -LiteralPath $target -Force
+            if ($item.LinkType -eq 'Junction' -or $item.LinkType -eq 'SymbolicLink') {
+                # rmdir elimina solo el enlace, nunca el contenido del repositorio.
+                cmd /c rmdir "$target" | Out-Null
+            } else {
+                New-Item -ItemType Directory -Force $backupDir | Out-Null
+                $backup = Join-Path $backupDir "$($skill.Name).respaldo-$stamp"
+                Move-Item -LiteralPath $target -Destination $backup
+                Write-Output "Respaldo de la versión anterior: $backup"
+            }
         }
+        New-Item -ItemType Junction -Path $target -Target $skill.FullName | Out-Null
+        Write-Output "Skill de $label instalado: $($skill.Name) -> $($skill.FullName)"
     }
-    New-Item -ItemType Junction -Path $target -Target $skill.FullName | Out-Null
-    Write-Output "Skill instalado: $($skill.Name) -> $($skill.FullName)"
 }
+
+Install-SkillLinks (Join-Path $repo 'skills') $skillsHome `
+    (Join-Path $env:USERPROFILE '.claude\skills-respaldos') 'Claude'
+Install-SkillLinks (Join-Path $repo 'codex\skills') (Join-Path $codexHome 'skills') `
+    (Join-Path $codexHome 'skills-respaldos') 'Codex'
 
 $agentsSource = Join-Path $repo 'codex\AGENTS.md'
 $agentsTarget = Join-Path $codexHome 'AGENTS.md'
