@@ -11,7 +11,9 @@
 # - Si ya existe una carpeta o archivo distinto, se respalda (los skills en
 #   %USERPROFILE%\.claude\skills-respaldos y %USERPROFILE%\.codex\skills-respaldos,
 #   fuera de las carpetas que cargan Claude y Codex).
-# - No toca config.toml ni auth.json de Codex: son propios de cada equipo.
+# - Instala Context7: plugin en Claude y servidor MCP en Codex (solo agrega esa
+#   entrada a config.toml, con respaldo; el resto de config.toml y auth.json
+#   no se tocan porque son propios de cada equipo).
 $ErrorActionPreference = 'Stop'
 $repo = $PSScriptRoot
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
@@ -56,6 +58,28 @@ if (Test-Path -LiteralPath $agentsTarget) {
 }
 Copy-Item -LiteralPath $agentsSource -Destination $agentsTarget -Force
 Write-Output "Instrucciones globales de Codex: $agentsTarget"
+
+# Context7 (documentación actual de librerías), en modo anónimo.
+if (Get-Command claude -ErrorAction SilentlyContinue) {
+    if (-not ((claude plugin list | Out-String) -match 'context7')) {
+        claude plugin install context7@claude-plugins-official | Out-Null
+    }
+    Write-Output "Context7 en Claude: plugin context7@claude-plugins-official"
+}
+# En Codex se escribe la entrada directamente: `codex mcp add` abre un inicio de
+# sesión OAuth y deja esperando al instalador.
+$codexConfig = Join-Path $codexHome 'config.toml'
+$hasContext7 = (Test-Path -LiteralPath $codexConfig) -and
+    (Select-String -LiteralPath $codexConfig -Pattern '^\[mcp_servers\.context7\]' -Quiet)
+if (-not $hasContext7) {
+    if (Test-Path -LiteralPath $codexConfig) {
+        Copy-Item -LiteralPath $codexConfig -Destination "$codexConfig.respaldo-$stamp"
+        Write-Output "Respaldo de config.toml de Codex: $codexConfig.respaldo-$stamp"
+    }
+    $entry = "`r`n[mcp_servers.context7]`r`nurl = `"https://mcp.context7.com/mcp`"`r`n"
+    [System.IO.File]::AppendAllText($codexConfig, $entry, (New-Object System.Text.UTF8Encoding $false))
+}
+Write-Output "Context7 en Codex: [mcp_servers.context7] en $codexConfig"
 
 # Requisitos: solo avisa, no instala nada.
 $missing = @()

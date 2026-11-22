@@ -9,6 +9,7 @@ En los proyectos de este usuario, Codex y Claude Code trabajan juntos. Claude Co
 - Ejecuta las pruebas del proyecto. Si el sandbox te impide compilar o ejecutarlas, dilo claramente. Aclara también si un resultado puede cambiar por falta de servicios del sistema, como el corrector de Windows (COM) o UI Automation.
 - Prioriza la precisión: en reglas heurísticas, un falso positivo es peor que un caso no detectado. Incluye casos de prueba negativos.
 - En las revisiones, cita archivo:línea y la gravedad, y separa los errores que introduce el cambio de los que ya existían.
+- Para dudas sobre la API de una librería o framework, consulta la documentación actual con el servidor MCP `context7` antes de suponer. No incluyas datos privados en las consultas.
 - Responde en español, de forma breve.
 
 ## Configuración de Codex

@@ -5,10 +5,12 @@ Skills personales de Claude Code e instrucciones globales de Codex CLI, comparti
 | Contenido | Destino al instalar |
 |---|---|
 | `skills/codex-colaboracion/` | `%USERPROFILE%\.claude\skills\codex-colaboracion` (enlace) |
+| `skills/diseno-interfaz/` | `%USERPROFILE%\.claude\skills\diseno-interfaz` (enlace) |
+| Context7 (documentación actual de librerías) | plugin de Claude + `[mcp_servers.context7]` en `config.toml` de Codex |
 | `codex/skills/grill-me/` | `%USERPROFILE%\.codex\skills\grill-me` (enlace) |
 | `codex/AGENTS.md` | `%USERPROFILE%\.codex\AGENTS.md` (copia) |
 
-No se sincronizan `~/.codex/config.toml` (tiene rutas y versiones propias de cada equipo) ni `~/.codex/auth.json` (credenciales): en cada PC inicia sesión con `codex login`.
+De `~/.codex/config.toml` solo se agrega la entrada de Context7; el resto no se sincroniza (tiene rutas y versiones propias de cada equipo). Tampoco se sincroniza ni `~/.codex/auth.json` (credenciales): en cada PC inicia sesión con `codex login`.
 
 El skill `codex-colaboracion` le indica a Claude Code cómo trabajar en equipo con Codex en cualquier proyecto: revisiones (`diff`, `base`, `revisar`), tareas delegadas en paralelo (`escribir`), qué no delegar y cómo revisar el resultado. Usa el script `scripts/codex-run.sh`.
 
