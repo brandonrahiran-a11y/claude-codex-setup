@@ -1,6 +1,6 @@
 ---
 name: codex-colaboracion
-description: Trabajar en equipo con Codex CLI (OpenAI) en cualquier proyecto del usuario. Úsalo cuando el usuario mencione Codex, pida una segunda opinión, revisión cruzada o trabajo en paralelo, y también por iniciativa propia al terminar un cambio de código importante (más de ~50 líneas, lógica nueva, o algo difícil de revertir) para pedirle a Codex una revisión antes de dar el trabajo por terminado.
+description: Trabajar en equipo con Codex CLI (OpenAI) en cualquier proyecto del usuario. Úsalo cuando el usuario mencione Codex, pida una segunda opinión, revisión cruzada o trabajo en paralelo, y también al terminar un cambio de código importante (más de ~50 líneas, lógica nueva, o algo difícil de revertir) para proponerle al usuario una revisión con Codex y esperar su sí antes de lanzarla.
 ---
 
 # Colaboración Claude Code + Codex CLI
@@ -11,6 +11,11 @@ terminal con `codex exec`, que Claude ejecuta y coordina.
 
 Regla central: **nada de lo que escriba uno entra sin que el otro lo revise.**
 Claude decide qué hallazgos acepta y lo explica al usuario.
+
+**Antes de mandar nada a Codex, pregunta al usuario y espera su sí.** Codex es un
+servicio externo (OpenAI): lo que lee sale del equipo. Di qué se le mandaría (modo,
+carpeta o archivos) y por qué. La excepción es que el usuario lo haya pedido
+expresamente en ese mismo encargo («revísalo con Codex»).
 
 ## Cuándo usar a Codex
 
