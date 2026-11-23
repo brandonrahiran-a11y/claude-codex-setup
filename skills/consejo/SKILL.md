@@ -99,8 +99,12 @@ Contrario, y dilo en el veredicto.
 1. Junta las cinco respuestas y **asígnales letras de la A a la E al azar** (el orden no debe
    delatar quién es quién). Guarda la correspondencia para ti.
 2. Lanza en el mismo mensaje cinco revisores: **uno es Codex** (modo `revisar`, mismo script,
-   carpeta vacía) y cuatro son subagentes de Claude. Todos reciben la pregunta planteada y
-   las cinco respuestas anónimas, y contestan:
+   carpeta vacía) y cuatro son subagentes de Claude. Los de Claude reciben la pregunta
+   planteada y las cinco respuestas anónimas. **Codex recibe solo las cuatro respuestas de
+   Claude** (con letras de la A a la D, en otro orden al azar): en la primera prueba
+   (23/11/2026) eligió su propia respuesta como la mejor en los dos consejos, seguramente
+   porque reconoce su estilo. Quita también de las respuestas los enlaces y las rutas que
+   delaten quién escribió cada una. Todos contestan:
    1. ¿Qué respuesta es la más sólida y por qué?
    2. ¿Cuál tiene el mayor punto ciego y cuál es?
    3. ¿Qué se les escapó **a las cinco** que el consejo debería considerar?
@@ -109,6 +113,9 @@ Contrario, y dilo en el veredicto.
 ## Paso 4. Veredicto
 
 El presidente eres tú: tienes la pregunta, las cinco respuestas con su autor y las revisiones.
+Si un revisor de Claude elige la respuesta de Claude (o al revés) y los demás no, pésalo menos:
+puede ser sesgo hacia su propio estilo. Comprueba tú las afirmaciones técnicas que decidan el
+veredicto (una línea de código, un dato), como se hizo con `main.js:44` en la primera prueba.
 No te limites a contar votos: si el que disiente tiene el mejor argumento, dale la razón y
 explica por qué. Tampoco defiendas la opción que tú habrías elegido antes del consejo.
 
