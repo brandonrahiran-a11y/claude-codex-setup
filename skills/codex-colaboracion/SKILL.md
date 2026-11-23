@@ -42,7 +42,8 @@ momentos:
    pidiéndole que use su skill `grill-me`: supuestos sin comprobar, casos que
    faltan, riesgos, una alternativa más simple. Corregir el plan es más barato que
    corregir el código. Lleva sus objeciones a la tabla acepto/rechazo antes de
-   empezar.
+   empezar. Si es una decisión con varias opciones y cara de deshacer, propón en
+   cambio la skill `consejo` (cinco enfoques, Codex como Contrario).
 2. **Ante un fallo difícil: dos investigaciones independientes.** Dale el síntoma,
    cómo reproducirlo y los archivos relevantes, **sin tu hipótesis**, en modo
    `revisar` y en segundo plano, mientras tú investigas por tu lado. Compara al

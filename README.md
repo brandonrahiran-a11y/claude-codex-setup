@@ -6,6 +6,9 @@ Skills personales de Claude Code e instrucciones globales de Codex CLI, comparti
 |---|---|
 | `skills/codex-colaboracion/` | `%USERPROFILE%\.claude\skills\codex-colaboracion` (enlace) |
 | `skills/diseno-interfaz/` | `%USERPROFILE%\.claude\skills\diseno-interfaz` (enlace) |
+| `skills/buscar-skills/` | `%USERPROFILE%\.claude\skills\buscar-skills` (enlace) |
+| `skills/validar-estrategia/` | `%USERPROFILE%\.claude\skills\validar-estrategia` (enlace) |
+| `skills/consejo/` | `%USERPROFILE%\.claude\skills\consejo` (enlace) |
 | Context7 (documentación actual de librerías) | plugin de Claude + `[mcp_servers.context7]` en `config.toml` de Codex |
 | `codex/skills/grill-me/` | `%USERPROFILE%\.codex\skills\grill-me` (enlace) |
 | `codex/AGENTS.md` | `%USERPROFILE%\.codex\AGENTS.md` (copia) |
